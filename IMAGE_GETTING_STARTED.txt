@@ -1,0 +1,137 @@
+═══════════════════════════════════════════════════════════════════════════
+🎨 IMAGE GENERATION - GETTING STARTED
+Waqas Niazi AI v3.1.0
+═══════════════════════════════════════════════════════════════════════════
+
+🚀 QUICK 3-STEP SETUP:
+
+STEP 1: Get OpenAI API Key
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. Visit: https://platform.openai.com/api-keys
+  2. Sign up or log in
+  3. Click "Create new secret key"
+  4. Copy the key (starts with "sk-")
+  5. Save it somewhere safe!
+
+STEP 2: Set Environment Variable
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Open PowerShell and run:
+
+  $env:OPENAI_API_KEY="sk-your-key-here"
+
+  Make it permanent (recommended):
+
+  [System.Environment]::SetEnvironmentVariable('OPENAI_API_KEY', 
+  'sk-your-key-here', 'User')
+
+STEP 3: Start Creating!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. Launch Waqas AI (desktop shortcut)
+  2. Type: /image sunset over mountains
+  3. Wait 15-30 seconds
+  4. Your image is ready!
+
+═══════════════════════════════════════════════════════════════════════════
+
+📝 FIRST IMAGE EXAMPLES TO TRY:
+
+Simple Start:
+  /image beautiful sunset over ocean
+
+Add Some Detail:
+  /image peaceful mountain lake surrounded by pine trees at sunset
+
+Get Creative:
+  /image futuristic city with flying cars and neon lights at night
+
+Try Different Styles:
+  /image watercolor painting of a garden with colorful flowers
+
+═══════════════════════════════════════════════════════════════════════════
+
+📁 WHERE TO FIND YOUR IMAGES:
+
+Press Windows Key + R, then type:
+  %USERPROFILE%\.waqas_niazi_chat\images
+
+Or navigate to:
+  C:\Users\[YourUsername]\.waqas_niazi_chat\images\
+
+═══════════════════════════════════════════════════════════════════════════
+
+💡 TIPS FOR BETTER IMAGES:
+
+✅ DO:
+  • Be specific and detailed
+  • Mention style (photorealistic, cartoon, digital art)
+  • Include colors (warm tones, vibrant, pastel)
+  • Describe lighting (sunset, bright, dramatic)
+  • Add mood (peaceful, energetic, mysterious)
+
+❌ DON'T:
+  • Use vague descriptions
+  • Request copyrighted characters
+  • Violate content policies
+  • Expect instant results (takes 15-30 sec)
+
+═══════════════════════════════════════════════════════════════════════════
+
+🎯 EXAMPLE SESSION:
+
+You: /image cute robot reading a book in library
+
+AI:  🎨 Image Generation Mode Activated
+     Description: cute robot reading a book in library
+     
+     ⏳ Generating image... please wait...
+     
+     ✅ Image generated successfully!
+     
+     📁 Saved to: C:\Users\...\images\image_20240115_143022.png
+     🔗 URL: https://oaidalleapiprodscus...
+     
+     💡 Tip: Open the file to view your image!
+
+═══════════════════════════════════════════════════════════════════════════
+
+❓ TROUBLESHOOTING:
+
+Problem: "Image generation requires OpenAI API key"
+Solution: Follow STEP 2 above to set your API key
+
+Problem: "Content policy violation detected"
+Solution: Rephrase your prompt to follow content guidelines
+
+Problem: "Failed to download image"
+Solution: Check your internet connection
+
+Problem: Image takes too long
+Solution: Normal! DALL-E 3 takes 15-30 seconds per image
+
+═══════════════════════════════════════════════════════════════════════════
+
+💰 PRICING:
+
+Each image costs approximately $0.04 USD
+(Standard quality, 1024x1024 pixels)
+
+Charged to your OpenAI account, not Waqas AI.
+
+═══════════════════════════════════════════════════════════════════════════
+
+📚 MORE HELP:
+
+Full Guide:        IMAGE_GENERATION_GUIDE.md
+Quick Reference:   IMAGE_QUICK_REF.txt
+What's New:        WHATS_NEW_v3.1.md
+In-App Help:       Type /help
+
+═══════════════════════════════════════════════════════════════════════════
+
+🎉 YOU'RE READY!
+
+Now launch Waqas AI and start creating amazing images with AI!
+
+═══════════════════════════════════════════════════════════════════════════
+Created by: Waqas Niazi | v3.1.0 | Image Generation Edition
+═══════════════════════════════════════════════════════════════════════════

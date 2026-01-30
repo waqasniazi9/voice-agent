@@ -1,0 +1,380 @@
+════════════════════════════════════════════════════════════════════════════
+🌍 BILINGUAL AI ASSISTANT - ADVANCED VOICE RECOGNITION GUIDE 🌍
+اردو اور انگریزی - آواز سے کنٹرول کرنے والا مکمل گائیڈ
+════════════════════════════════════════════════════════════════════════════
+
+📖 TABLE OF CONTENTS | فہرست
+════════════════════════════════════════════════════════════════════════════
+
+1. Advanced Features | جدید خصوصیات
+2. Language Modes | زبان کے طریقے
+3. Bilingual Commands | دو زبانوں کے کمانڈز
+4. Voice Recognition Tips | آواز کی پہچان کی تجاویز
+5. Troubleshooting | مسائل کا حل
+
+════════════════════════════════════════════════════════════════════════════
+1️⃣ ADVANCED FEATURES | جدید خصوصیات
+════════════════════════════════════════════════════════════════════════════
+
+✅ AUTOMATIC LANGUAGE DETECTION
+   • System automatically detects if you're speaking English or Urdu
+   • No need to specify language before each command
+   • Mix languages naturally in conversation
+   
+   سسٹم خودکار طور پر پہچانتا ہے کہ آپ انگریزی یا اردو بول رہے ہیں
+
+✅ MULTI-DIALECT SUPPORT
+   English: US, UK, India
+   Urdu: Pakistan, India
+   
+✅ NOISE FILTERING & ADAPTATION
+   • Automatically adjusts to ambient noise
+   • Filters background sounds
+   • Optimized for clear recognition
+   
+   شور سے پاک - صاف آواز کی پہچان
+
+✅ CONTINUOUS LISTENING MODE
+   • Always active - no wake word needed
+   • 4.5-second ultra-clear recognition windows
+   • Instant command execution
+   
+   مسلسل سنتا رہتا ہے - ہمیشہ فعال
+
+✅ BILINGUAL AI RESPONSES
+   • AI understands context in both languages
+   • Responds appropriately in your preferred language
+   • Natural conversation flow
+   
+   اے آئی دونوں زبانوں میں جواب دیتا ہے
+
+════════════════════════════════════════════════════════════════════════════
+2️⃣ LANGUAGE MODES | زبان کے طریقے
+════════════════════════════════════════════════════════════════════════════
+
+🌐 AUTO-DETECT MODE (Default/پہلے سے طے شدہ)
+   Command: "Auto detect" or "Both languages"
+   • Recognizes both English and Urdu automatically
+   • Best for bilingual users
+   • Most flexible option
+   
+   دونوں زبانیں خودکار طور پر سمجھتا ہے
+
+🇺🇸 ENGLISH-ONLY MODE
+   Command: "Speak English"
+   • Only recognizes English
+   • Slightly faster for English-only users
+   • Falls back to Urdu if needed
+   
+   صرف انگریزی میں
+
+🇵🇰 URDU-ONLY MODE
+   Command: "Speak Urdu" or "اردو میں بولو"
+   • Only recognizes Urdu
+   • Optimized for Urdu speakers
+   • Falls back to English if needed
+   
+   صرف اردو میں
+
+🔄 SWITCH LANGUAGES ANYTIME
+   Command: "Change language" or "زبان تبدیل کرو"
+   • Cycles between: Auto → English → Urdu → Auto
+   • Instant switching
+   • No restart needed
+   
+   کسی بھی وقت زبان بدلیں
+
+════════════════════════════════════════════════════════════════════════════
+3️⃣ BILINGUAL COMMANDS | دو زبانوں کے کمانڈز
+════════════════════════════════════════════════════════════════════════════
+
+📱 OPEN APPLICATIONS | ایپلیکیشنز کھولنا
+────────────────────────────────────────────────────────────────────────────
+ENGLISH                          |  URDU اردو
+────────────────────────────────────────────────────────────────────────────
+"Open Chrome"                    |  "کروم کھولو"
+"Open Edge"                      |  "ایج کھولو"
+"Open Word"                      |  "ورڈ کھولو"
+"Open Excel"                     |  "ایکسل کھولو"
+"Open PowerPoint"                |  "پاور پوائنٹ کھولو"
+"Open Outlook"                   |  "آؤٹ لک کھولو"
+"Open Teams"                     |  "ٹیمز کھولو"
+"Open Calculator"                |  "کیلکولیٹر کھولو"
+"Open Notepad"                   |  "نوٹ پیڈ کھولو"
+"Open File Explorer"             |  "فائل ایکسپلورر کھولو"
+"Open Settings"                  |  "سیٹنگز کھولو"
+
+🎬 YOUTUBE & ENTERTAINMENT | تفریح
+────────────────────────────────────────────────────────────────────────────
+"Open YouTube"                   |  "یوٹیوب کھولو"
+"Show me songs"                  |  "گانے دکھاؤ"
+"Play music"                     |  "موسیقی چلاؤ"
+"Play video"                     |  "ویڈیو چلاؤ"
+"Search YouTube for [topic]"     |  "یوٹیوب پر تلاش کرو [موضوع]"
+
+⚙️ SYSTEM CONTROLS | سسٹم کنٹرول
+────────────────────────────────────────────────────────────────────────────
+"What time is it?"               |  "وقت بتاؤ"
+"What's the date?"               |  "تاریخ بتاؤ"
+"Volume up"                      |  "آواز بڑھاؤ"
+"Volume down"                    |  "آواز کم کرو"
+"Mute" / "Unmute"                |  "خاموش کرو"
+"Take screenshot"                |  "سکرین شاٹ لو"
+"Create folder [name]"           |  "فولڈر بناؤ [نام]"
+
+🪟 WINDOW MANAGEMENT | ونڈو کنٹرول
+────────────────────────────────────────────────────────────────────────────
+"Close window"                   |  "ونڈو بند کرو"
+"Minimize"                       |  "چھوٹا کرو"
+"Maximize"                       |  "بڑا کرو"
+"Switch window"                  |  "ونڈو بدلو"
+"New tab"                        |  "نیا ٹیب"
+"Close tab"                      |  "ٹیب بند کرو"
+"Refresh"                        |  "تازہ کرو"
+"Go back"                        |  "پیچھے جاؤ"
+"Go forward"                     |  "آگے جاؤ"
+
+📝 FILE OPERATIONS | فائل کے کام
+────────────────────────────────────────────────────────────────────────────
+"Save file"                      |  "فائل محفوظ کرو"
+"Copy"                           |  "کاپی کرو"
+"Paste"                          |  "پیسٹ کرو"
+"Undo"                           |  "واپس کرو"
+"Select all"                     |  "سب منتخب کرو"
+
+🚪 EXIT COMMANDS | بند کرنے کے کمانڈز
+────────────────────────────────────────────────────────────────────────────
+"Exit"                           |  "بند کرو"
+"Stop"                           |  "رکو"
+"Quit"                           |  "چھوڑو"
+"Goodbye"                        |  "الوداع"
+"Bye"                            |  "خدا حافظ"
+
+════════════════════════════════════════════════════════════════════════════
+4️⃣ VOICE RECOGNITION TIPS | آواز کی پہچان کی تجاویز
+════════════════════════════════════════════════════════════════════════════
+
+🎤 FOR BEST RESULTS:
+
+1. SPEAK CLEARLY | صاف بولیں
+   • Pronounce words distinctly
+   • Normal speaking pace (not too fast, not too slow)
+   • الفاظ واضح طور پر بولیں
+
+2. REDUCE BACKGROUND NOISE | شور کم کریں
+   • Close windows to reduce outside noise
+   • Turn off fans/AC during commands
+   • باہر کا شور کم کریں
+
+3. MICROPHONE POSITION | مائیکروفون کی پوزیشن
+   • Speak 6-12 inches from microphone
+   • Keep mic at mouth level
+   • مائیکروفون منہ کے برابر رکھیں
+
+4. WAIT FOR THE WINDOW | ونڈو کا انتظار کریں
+   • System shows "🔴 Listening..." when ready
+   • Speak during the 4.5-second window
+   • "سن رہا ہوں" کا انتظار کریں
+
+5. BE SPECIFIC | واضح کمانڈ دیں
+   • Use exact command words
+   • Example: "Open Word" not "Can you open Word please?"
+   • Example: "ورڈ کھولو" not "کیا آپ ورڈ کھول سکتے ہیں؟"
+
+6. MIX LANGUAGES NATURALLY | زبانیں ملائیں
+   • You can say: "Open ورڈ"
+   • Or: "یوٹیوب پر songs دکھاؤ"
+   • System understands mixed commands
+   • سسٹم ملی جلی کمانڈز سمجھتا ہے
+
+════════════════════════════════════════════════════════════════════════════
+5️⃣ TROUBLESHOOTING | مسائل کا حل
+════════════════════════════════════════════════════════════════════════════
+
+❌ PROBLEM: Not recognizing my voice
+✅ SOLUTION:
+   • Check microphone is set as default device
+   • Increase microphone volume in Windows settings
+   • Reduce background noise
+   • Speak more clearly and slowly
+   • Try switching language mode
+   
+   مسئلہ: میری آواز نہیں سن رہا
+   حل: مائیکروفون کی سیٹنگز چیک کریں
+
+────────────────────────────────────────────────────────────────────────────
+
+❌ PROBLEM: Recognizing wrong language
+✅ SOLUTION:
+   • Say "Change language" to cycle modes
+   • Set specific mode: "Speak English" or "Speak Urdu"
+   • Use auto-detect mode for mixed usage
+   
+   مسئلہ: غلط زبان میں سمجھ رہا ہے
+   حل: "زبان تبدیل کرو" کہیں
+
+────────────────────────────────────────────────────────────────────────────
+
+❌ PROBLEM: Commands not executing
+✅ SOLUTION:
+   • Ensure programs are installed (Word, Chrome, etc.)
+   • Check if command is in supported list
+   • Try alternative phrasing
+   • Check if automation (PyAutoGUI) is working
+   
+   مسئلہ: کمانڈز کام نہیں کر رہے
+   حل: پروگرام انسٹال ہونا چیک کریں
+
+────────────────────────────────────────────────────────────────────────────
+
+❌ PROBLEM: Google API errors
+✅ SOLUTION:
+   • Check internet connection
+   • System will fallback to Windows Speech Recognition
+   • Restart assistant if errors persist
+   
+   مسئلہ: گوگل اے پی آئی کی خرابی
+   حل: انٹرنیٹ کنکشن چیک کریں
+
+────────────────────────────────────────────────────────────────────────────
+
+❌ PROBLEM: Slow recognition
+✅ SOLUTION:
+   • Close unnecessary programs
+   • Check CPU usage
+   • Ensure internet is stable (for Google API)
+   
+   مسئلہ: آواز کی پہچان سست ہے
+   حل: فالتو پروگرام بند کریں
+
+════════════════════════════════════════════════════════════════════════════
+🎓 ADVANCED USAGE EXAMPLES | جدید استعمال کی مثالیں
+════════════════════════════════════════════════════════════════════════════
+
+📝 AI-POWERED OFFICE AUTOMATION:
+
+1. WORD DOCUMENT GENERATION:
+   English: "Open Word and write application for leave"
+   Urdu: "ورڈ کھولو اور چھٹی کی درخواست لکھو"
+   → Opens Word + AI writes professional leave application
+
+2. POWERPOINT PRESENTATIONS:
+   English: "Create presentation about artificial intelligence"
+   Urdu: "مصنوعی ذہانت کے بارے میں پریزنٹیشن بناؤ"
+   → Opens PowerPoint + AI creates outline with title and bullet points
+
+3. EXCEL SPREADSHEETS:
+   English: "Make budget spreadsheet in Excel"
+   → Opens Excel + creates budget template with headers
+
+🎵 ENTERTAINMENT:
+
+1. YOUTUBE SEARCH:
+   English: "Show me songs by Atif Aslam"
+   Urdu: "عاطف اسلم کے گانے دکھاؤ"
+   → Opens YouTube + searches + displays results
+
+2. PLAY MUSIC:
+   English: "Play Rahat Fateh Ali Khan songs"
+   Urdu: "راحت فتح علی خان کے گانے چلاؤ"
+   → YouTube search + plays music
+
+💬 AI CONVERSATIONS:
+
+1. ASK QUESTIONS:
+   English: "What is machine learning?"
+   Urdu: "مشین لرننگ کیا ہے؟"
+   → AI provides detailed explanation
+
+2. GET HELP:
+   English: "How do I create a pivot table in Excel?"
+   Urdu: "ایکسل میں پیوٹ ٹیبل کیسے بنائیں؟"
+   → AI explains step-by-step
+
+3. BILINGUAL CONVERSATION:
+   You: "Tell me about Pakistan"
+   AI: [Responds in English]
+   You: "اردو میں بتاؤ"
+   AI: [Switches to Urdu response]
+
+════════════════════════════════════════════════════════════════════════════
+📊 TECHNICAL SPECIFICATIONS | تکنیکی تفصیلات
+════════════════════════════════════════════════════════════════════════════
+
+🎤 VOICE RECOGNITION:
+   • Engine: Google Speech Recognition API
+   • Fallback: Windows Speech Recognition
+   • Sample Rate: 16kHz (optimal for speech)
+   • Audio Format: Mono, 16-bit PCM
+   • Recording Window: 4.5 seconds
+   • Noise Filtering: Adaptive ambient noise adjustment
+   • Energy Threshold: 400 (auto-adjusting)
+
+🌍 LANGUAGE SUPPORT:
+   • English: US, UK, India dialects
+   • Urdu: Pakistan, India dialects
+   • Detection: Automatic Unicode-based + API-based
+   • Bilingual Commands: 50+ mapped phrases
+
+🤖 AI FEATURES:
+   • Model: DeepSeek Chat / GPT-4o-mini
+   • Max Tokens: 800 (bilingual responses)
+   • Temperature: 0.7 (balanced)
+   • Context: Maintains conversation history
+   • Language Context: Bilingual system prompts
+
+⚡ PERFORMANCE:
+   • Recognition Speed: 4.5 seconds per command
+   • Processing: < 2 seconds (Google API)
+   • Command Execution: Instant
+   • Continuous Mode: Always listening (error-tolerant)
+
+════════════════════════════════════════════════════════════════════════════
+🎯 BEST PRACTICES | بہترین طریقے
+════════════════════════════════════════════════════════════════════════════
+
+✅ DO's:
+
+1. Use clear, direct commands
+   صاف اور سیدھے کمانڈز استعمال کریں
+
+2. Wait for "Listening..." indicator
+   "سن رہا ہوں" کا انتظار کریں
+
+3. Speak at normal conversational pace
+   عام رفتار سے بولیں
+
+4. Use auto-detect mode for flexibility
+   لچکدار استعمال کے لیے آٹو موڈ استعمال کریں
+
+5. Provide feedback if commands fail
+   اگر کمانڈ ناکام ہو تو دوبارہ کوشش کریں
+
+❌ DON'Ts:
+
+1. Don't speak during processing phase
+   "پروسیسنگ" کے دوران نہ بولیں
+
+2. Don't use long, complex sentences
+   لمبے اور پیچیدہ جملے نہ استعمال کریں
+
+3. Don't speak too close to microphone
+   مائیکروفون کے بہت قریب نہ بولیں
+
+4. Don't expect perfect recognition in noisy environments
+   شور والی جگہ میں کامل نتائج کی توقع نہ کریں
+
+5. Don't interrupt the assistant while speaking
+   اسسٹنٹ کی بات کے دوران نہ بولیں
+
+════════════════════════════════════════════════════════════════════════════
+📞 SUPPORT & FEEDBACK | مدد اور رائے
+════════════════════════════════════════════════════════════════════════════
+
+Need help? | مدد چاہیے؟
+• Check this guide first | پہلے یہ گائیڈ دیکھیں
+• Review troubleshooting section | مسائل کے حل کا حصہ دیکھیں
+• Test microphone in Windows settings | ونڈوز میں مائیکروفون ٹیسٹ کریں
+
+Happy voice controlling! | آواز سے کنٹرول کا مزہ لیں!
+════════════════════════════════════════════════════════════════════════════

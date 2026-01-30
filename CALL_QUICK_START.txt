@@ -1,0 +1,175 @@
+════════════════════════════════════════════════════════════════════════════
+📞 VOICE CALL SYSTEM - QUICK START GUIDE
+Connect with AI Agent on a Continuous Call
+════════════════════════════════════════════════════════════════════════════
+
+🎉 NEW FEATURE: VOICE CALL MODE!
+
+Now you can have a REAL PHONE CALL conversation with your AI assistant!
+
+════════════════════════════════════════════════════════════════════════════
+🚀 HOW TO START
+════════════════════════════════════════════════════════════════════════════
+
+Just double-click:  CALL.bat
+
+That's it! Your call starts immediately!
+
+════════════════════════════════════════════════════════════════════════════
+💬 HOW IT WORKS
+════════════════════════════════════════════════════════════════════════════
+
+📞 CALL STARTS
+   ↓
+🤖 AI: "Hello! What would you like me to do?"
+   ↓
+👤 You: "Open Word"
+   ↓
+🤖 AI: "Opening Word. Done! What's next?"
+   ↓
+👤 You: "Write a letter"
+   ↓
+🤖 AI: "I'll help you. What type of letter?"
+   ↓
+👤 You: "Business letter"
+   ↓
+🤖 AI: "Creating business letter. Done! What else?"
+   ↓
+👤 You: "Save it"
+   ↓
+🤖 AI: "Saving. Done! Anything else?"
+   ↓
+👤 You: "End call"
+   ↓
+🤖 AI: "Thank you! Have a great day!"
+   ↓
+📞 CALL ENDS
+
+════════════════════════════════════════════════════════════════════════════
+✨ KEY FEATURES
+════════════════════════════════════════════════════════════════════════════
+
+✅ CONTINUOUS CONNECTION
+   • Stay connected throughout entire conversation
+   • No need to restart for each command
+   • Natural back-and-forth dialogue
+
+✅ STEP-BY-STEP EXECUTION
+   • AI executes one step
+   • Confirms "Done!"
+   • Asks "What next?"
+   • You give next instruction
+   • Repeat until finished
+
+✅ CONVERSATIONAL AI
+   • Talks like a real assistant
+   • Asks clarifying questions
+   • Provides suggestions
+   • Remembers context
+
+✅ TASK TRACKING
+   • Tracks all completed tasks
+   • Shows summary at end
+   • Maintains task context
+
+════════════════════════════════════════════════════════════════════════════
+🎤 BASIC COMMANDS
+════════════════════════════════════════════════════════════════════════════
+
+TO OPEN APPS:
+  "Open Word"
+  "Open Chrome"
+  "Open YouTube"
+  "Open Excel"
+
+TO DO ACTIONS:
+  "Save file"
+  "Close window"
+  "Volume up"
+  "What time?"
+
+TO CONTINUE:
+  "Next step"
+  "What next?"
+  "Continue"
+
+TO END CALL:
+  "End call"
+  "Goodbye"
+  "Hang up"
+
+════════════════════════════════════════════════════════════════════════════
+💡 QUICK TIPS
+════════════════════════════════════════════════════════════════════════════
+
+1. Speak naturally - like talking to a person
+2. Wait for AI to finish before speaking
+3. Say "What next?" if you need suggestions
+4. Break complex tasks into steps
+5. Say "End call" when finished
+
+════════════════════════════════════════════════════════════════════════════
+🆚 TWO MODES AVAILABLE
+════════════════════════════════════════════════════════════════════════════
+
+COMMAND MODE (voice_simple.py / VOICE.bat):
+   • Quick single commands
+   • No conversation
+   • Fast execution
+   • Use for: Simple one-off tasks
+
+CALL MODE (voice_call.py / CALL.bat): ⭐ NEW!
+   • Natural conversation
+   • Step-by-step guidance
+   • Maintains context
+   • Use for: Complex multi-step tasks
+
+════════════════════════════════════════════════════════════════════════════
+📁 FILES
+════════════════════════════════════════════════════════════════════════════
+
+CALL.bat              - Start voice call (double-click this!)
+voice_call.py         - Call system code
+VOICE_CALL_GUIDE.txt  - Complete documentation
+
+════════════════════════════════════════════════════════════════════════════
+🎯 EXAMPLE CONVERSATION
+════════════════════════════════════════════════════════════════════════════
+
+📞 CALL CONNECTED
+
+🤖 Hello! I'm ready to help. What would you like me to do?
+
+👤 Open Word and help me write a letter
+
+🤖 Opening Microsoft Word. Done! What kind of letter do you need?
+
+👤 A leave application
+
+🤖 I'll create a leave application for you. Give me a moment...
+   Done! The letter is ready. What would you like to do next?
+
+👤 Save it
+
+🤖 Saving file. Done! Is there anything else I can help you with?
+
+👤 No, that's all. Thanks!
+
+🤖 You're welcome! Thank you for calling. Have a great day!
+
+📞 CALL ENDED
+
+Tasks accomplished:
+  1. Opened Word
+  2. Created leave application
+  3. Saved file
+
+════════════════════════════════════════════════════════════════════════════
+
+🎉 READY TO TRY?
+
+Double-click: CALL.bat
+
+Your AI assistant is waiting for your call! 📞
+
+════════════════════════════════════════════════════════════════════════════

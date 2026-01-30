@@ -1,0 +1,181 @@
+╔════════════════════════════════════════════════════════════════════════╗
+║      🌍 BILINGUAL VOICE COMMANDS - QUICK REFERENCE 🌍                  ║
+║         اردو اور انگریزی - فوری حوالہ کارڈ                             ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────────────────────────────┐
+│ 🎤 VOICE MODE: Auto-Detect (English + اردو)                            │
+│ Say "Change language" to switch modes                                  │
+└────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════
+📱 MOST COMMON COMMANDS | سب سے عام کمانڈز
+═══════════════════════════════════════════════════════════════════════════
+
+ENGLISH                          URDU اردو
+───────────────────────────────────────────────────────────────────────────
+
+BROWSERS & APPS | براؤزرز اور ایپس
+───────────────────────────────────────────────────────────────────────────
+Open Chrome                      کروم کھولو
+Open Word                        ورڈ کھولو
+Open Excel                       ایکسل کھولو
+Open PowerPoint                  پاور پوائنٹ کھولو
+Open Calculator                  کیلکولیٹر کھولو
+Open Notepad                     نوٹ پیڈ کھولو
+
+YOUTUBE | یوٹیوب
+───────────────────────────────────────────────────────────────────────────
+Open YouTube                     یوٹیوب کھولو
+Show me songs                    گانے دکھاؤ
+Play music                       موسیقی چلاؤ
+Show me videos about [topic]     [موضوع] کے بارے میں ویڈیوز دکھاؤ
+
+SYSTEM | سسٹم
+───────────────────────────────────────────────────────────────────────────
+What time?                       وقت بتاؤ
+What date?                       تاریخ بتاؤ
+Volume up                        آواز بڑھاؤ
+Volume down                      آواز کم کرو
+Mute                            خاموش کرو
+Screenshot                       سکرین شاٹ لو
+
+WINDOW CONTROL | ونڈو کنٹرول
+───────────────────────────────────────────────────────────────────────────
+Close window                     ونڈو بند کرو
+Minimize                        چھوٹا کرو
+Maximize                        بڑا کرو
+Switch window                    ونڈو بدلو
+
+FILE OPERATIONS | فائل کے کام
+───────────────────────────────────────────────────────────────────────────
+Save file                        فائل محفوظ کرو
+Copy                            کاپی کرو
+Paste                           پیسٹ کرو
+Undo                            واپس کرو
+
+LANGUAGE CONTROL | زبان کنٹرول
+───────────────────────────────────────────────────────────────────────────
+Change language                  زبان تبدیل کرو
+Speak English                    ---
+Speak Urdu                      اردو میں بولو
+Auto detect                     ---
+
+EXIT | بند کرنا
+───────────────────────────────────────────────────────────────────────────
+Exit                            بند کرو
+Stop                            رکو
+Goodbye                         خدا حافظ
+
+═══════════════════════════════════════════════════════════════════════════
+✍️ AI-POWERED OFFICE | اے آئی آفس
+═══════════════════════════════════════════════════════════════════════════
+
+📝 WORD:
+   "Open Word and write application for leave"
+   "ورڈ میں چھٹی کی درخواست لکھو"
+   → AI creates professional document
+
+📊 POWERPOINT:
+   "Create presentation about AI"
+   "اے آئی کے بارے میں پریزنٹیشن بناؤ"
+   → AI creates slides with content
+
+📈 EXCEL:
+   "Make budget spreadsheet"
+   "بجٹ کی شیٹ بناؤ"
+   → Creates spreadsheet with headers
+
+═══════════════════════════════════════════════════════════════════════════
+💡 QUICK TIPS | فوری تجاویز
+═══════════════════════════════════════════════════════════════════════════
+
+✅ BEST PRACTICES:
+   1. Wait for "🔴 Listening..." before speaking
+      "سن رہا ہوں" کا انتظار کریں
+   
+   2. Speak clearly during 4.5-second window
+      صاف طور پر بولیں
+   
+   3. Use exact commands from this list
+      یہی کمانڈز استعمال کریں
+   
+   4. System auto-detects your language
+      زبان خودکار سمجھتا ہے
+   
+   5. Mix English & Urdu naturally
+      دونوں زبانیں ملا سکتے ہیں
+
+⚠️ TROUBLESHOOTING:
+   • Not understanding? → Speak more clearly
+   • Wrong language? → Say "Change language"
+   • Command failed? → Check program is installed
+   • Slow response? → Check internet connection
+
+═══════════════════════════════════════════════════════════════════════════
+🎯 EXAMPLE USAGE | مثال کے طور پر استعمال
+═══════════════════════════════════════════════════════════════════════════
+
+SCENARIO 1: Opening and Using Word
+   You: "Open Word"                    → Word opens
+   You: "Write application for leave"  → AI creates document
+   You: "Save file"                    → Ctrl+S pressed
+
+SCENARIO 2: YouTube Entertainment (Urdu)
+   You: "یوٹیوب کھولو"                → YouTube opens
+   You: "گانے دکھاؤ"                  → Searches for songs
+   
+SCENARIO 3: Mixed Language
+   You: "Open ورڈ"                     → Word opens
+   You: "اردو میں letter لکھو"        → AI creates letter
+
+SCENARIO 4: System Control
+   You: "What time?"                   → Tells current time
+   You: "Volume up"                    → Increases volume
+   You: "Screenshot"                   → Takes screenshot
+
+SCENARIO 5: Window Management
+   You: "Switch window"                → Alt+Tab
+   You: "Close window"                 → Alt+F4
+   You: "Minimize"                     → Minimizes window
+
+═══════════════════════════════════════════════════════════════════════════
+🔧 LANGUAGE MODES | زبان کے موڈ
+═══════════════════════════════════════════════════════════════════════════
+
+🌐 AUTO-DETECT (Default) - Recommended for bilingual users
+   • Understands both English & Urdu
+   • Automatic language detection
+   • Most flexible option
+   دونوں زبانیں - سب سے بہتر
+
+🇺🇸 ENGLISH-ONLY MODE
+   Command: "Speak English"
+   • Only English recognition
+   • Slightly faster
+   صرف انگریزی
+
+🇵🇰 URDU-ONLY MODE  
+   Command: "اردو میں بولو"
+   • Only Urdu recognition
+   • Optimized for Urdu
+   صرف اردو
+
+🔄 CYCLE MODES
+   Command: "Change language"
+   Auto → English → Urdu → Auto...
+
+═══════════════════════════════════════════════════════════════════════════
+📞 NEED MORE HELP? | مزید مدد چاہیے؟
+═══════════════════════════════════════════════════════════════════════════
+
+📖 Read full guide: BILINGUAL_GUIDE.txt
+📋 Auto-startup guide: AUTO_START_GUIDE.txt
+🚀 Quick start: Run VOICE.bat
+
+REMEMBER: System is always listening - just speak your command!
+یاد رکھیں: سسٹم ہمیشہ سن رہا ہے - بس اپنا کمانڈ بولیں!
+
+═══════════════════════════════════════════════════════════════════════════
+Print this card for easy reference! | آسان استعمال کے لیے پرنٹ کریں!
+═══════════════════════════════════════════════════════════════════════════

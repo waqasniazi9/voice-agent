@@ -1,0 +1,175 @@
+=============================================================================
+🎨 IMAGE GENERATION - QUICK REFERENCE
+Waqas Niazi AI v3.1.0
+=============================================================================
+
+BASIC COMMAND:
+  /image <your description>
+
+EXAMPLES:
+  /image sunset over ocean with purple sky
+  /image cute robot playing guitar
+  /image futuristic city with neon lights
+
+=============================================================================
+SETUP REQUIRED:
+=============================================================================
+
+1. Get OpenAI API Key:
+   → https://platform.openai.com/api-keys
+
+2. Set Environment Variable (PowerShell):
+   $env:OPENAI_API_KEY="sk-your-key-here"
+
+3. Make Permanent:
+   [System.Environment]::SetEnvironmentVariable('OPENAI_API_KEY', 
+   'sk-your-key-here', 'User')
+
+=============================================================================
+WHERE IMAGES ARE SAVED:
+=============================================================================
+
+Location: %USERPROFILE%\.waqas_niazi_chat\images\
+Format:   PNG (1024x1024 pixels)
+Naming:   image_YYYYMMDD_HHMMSS.png
+
+Quick Access:
+  → Press Win+R
+  → Type: %USERPROFILE%\.waqas_niazi_chat\images
+  → Press Enter
+
+=============================================================================
+TIPS FOR BEST RESULTS:
+=============================================================================
+
+✅ BE SPECIFIC:
+   ❌ "a car"
+   ✅ "red sports car on mountain road at sunset"
+
+✅ ADD STYLE:
+   - photorealistic
+   - digital art
+   - watercolor
+   - cartoon
+   - oil painting
+
+✅ INCLUDE DETAILS:
+   - Lighting (sunset, dramatic, bright)
+   - Colors (warm tones, vibrant, pastel)
+   - Mood (peaceful, energetic, mysterious)
+   - Composition (close-up, wide angle, aerial)
+
+=============================================================================
+EXAMPLE PROMPTS:
+=============================================================================
+
+NATURE:
+  /image misty forest with sunbeams through trees
+  /image autumn park with colorful leaves falling
+
+OBJECTS:
+  /image vintage typewriter on wooden desk with coffee
+  /image stack of colorful books with reading glasses
+
+ABSTRACT:
+  /image fluid abstract art in blue and gold
+  /image geometric pattern with vibrant colors
+
+FANTASY:
+  /image magical castle floating in clouds
+  /image dragon flying over medieval village
+
+FOOD:
+  /image gourmet burger with fries on rustic plate
+  /image colorful fruit smoothie bowl with toppings
+
+=============================================================================
+CONTENT GUIDELINES:
+=============================================================================
+
+✅ ALLOWED:
+  • Landscapes, nature, architecture
+  • Objects, products, food
+  • Abstract art, designs
+  • Animals, pets
+  • Fantasy, sci-fi scenes
+  • Professional portraits
+
+❌ NOT ALLOWED:
+  • Explicit adult content
+  • Violence, hate speech
+  • Specific celebrities
+  • Copyrighted characters
+  • Illegal content
+
+=============================================================================
+PRICING (OpenAI):
+=============================================================================
+
+Standard Quality: ~$0.04 per image
+HD Quality:       ~$0.08 per image
+
+Current setting: Standard (1024x1024)
+
+=============================================================================
+TROUBLESHOOTING:
+=============================================================================
+
+ERROR: "Image generation requires OpenAI API key"
+FIX:   Set OPENAI_API_KEY environment variable
+
+ERROR: "Content policy violation detected"
+FIX:   Modify prompt to follow guidelines
+
+ERROR: "Failed to download image"
+FIX:   Check internet connection
+
+ERROR: "Rate limit exceeded"
+FIX:   Wait a few minutes, try again
+
+=============================================================================
+OTHER COMMANDS:
+=============================================================================
+
+/research <topic>     - Deep research
+/code <task>          - Generate code
+/explain <concept>    - Detailed explanation
+/summarize <text>     - Quick summary
+/analyze <topic>      - Deep analysis
+/write <type>         - Create content
+/debug <code>         - Fix code issues
+
+save                  - Save chat
+export                - Export chat (md/txt/json)
+stats                 - Show statistics
+/help                 - Full help menu
+clear                 - Clear conversation
+exit                  - Quit program
+
+=============================================================================
+WORKFLOW:
+=============================================================================
+
+1. Type: /image <description>
+2. Wait: Image generates (15-30 seconds)
+3. Get:  • Local file path
+         • Shareable URL
+         • Confirmation
+
+4. View: Open file from saved location
+
+=============================================================================
+KEYBOARD SHORTCUTS:
+=============================================================================
+
+Ctrl+C               - Stop current operation
+Win+R → path         - Open images folder
+Alt+Tab              - Switch to file explorer
+
+=============================================================================
+
+💡 PRO TIP: Start simple, then add details for better results!
+
+=============================================================================
+Created by: Waqas Niazi | Version 3.1.0 | Text-to-Image Edition
+=============================================================================

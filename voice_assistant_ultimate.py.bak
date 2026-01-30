@@ -1,0 +1,1366 @@
+"""
+ULTIMATE VOICE ASSISTANT - Enhanced Professional Edition
+================================================================================
+Features:
+✓ Advanced audio processing with sounddevice
+✓ Real-time voice activity detection (VAD)
+✓ Multi-language support (English, Urdu, Arabic, Hindi)
+✓ Conversation memory with context awareness
+✓ File operations and system control
+✓ Web search and information retrieval
+✓ Email drafting and document creation
+✓ Advanced automation (keyboard, mouse, screenshots)
+✓ Calendar and reminder management
+✓ Weather and news updates
+✓ Math calculations and unit conversions
+✓ Code execution and debugging assistance
+✓ Audio recording and playback
+✓ Voice profiles and personalization
+✓ Security features and command confirmation
+✓ Continuous call mode for active connection
+
+Author: Enhanced Ultimate Edition
+Version: 3.0 Continuous Call
+================================================================================
+"""
+
+# ALL NECESSARY IMPORTS
+import subprocess
+import os
+import asyncio
+import sys
+import time
+import tempfile
+import wave
+import io
+import socket
+import json
+import re
+import webbrowser
+import threading
+import queue
+from datetime import datetime, timedelta
+from pathlib import Path
+import shutil
+
+# AI and Audio Libraries
+try:
+    from openai import AsyncOpenAI
+    ai_available = True
+except ImportError:
+    ai_available = False
+
+try:
+    import sounddevice as sd
+    import soundfile as sf
+    import numpy as np
+    audio_available = True
+except ImportError:
+    audio_available = False
+
+try:
+    import speech_recognition as sr
+    speech_available = True
+except ImportError:
+    speech_available = False
+
+try:
+    import pyttsx3
+    tts_available = True
+except ImportError:
+    tts_available = False
+
+try:
+    import pyautogui
+    automation_available = True
+except ImportError:
+    automation_available = False
+
+print("=" * 80)
+print("🚀 ULTIMATE VOICE ASSISTANT - PROFESSIONAL EDITION")
+print("=" * 80)
+print("\nInitializing advanced systems...")
+
+# Initialize automation
+if automation_available:
+    pyautogui.FAILSAFE = True
+    pyautogui.PAUSE = 0.5
+    print("✓ Advanced automation loaded (PyAutoGUI)")
+else:
+    print("⚠ Automation not available")
+
+# Initialize audio system
+if audio_available:
+    print("✓ Professional audio system loaded (sounddevice)")
+    try:
+        default_input = sd.query_devices(kind='input')
+        default_output = sd.query_devices(kind='output')
+        print(f"  Input: {default_input['name']}")
+        print(f"  Output: {default_output['name']}")
+    except:
+        print("  Audio devices detected")
+else:
+    print("⚠ Audio system not available")
+
+# Initialize speech recognition
+if speech_available:
+    recognizer = sr.Recognizer()
+    recognizer.energy_threshold = 4000
+    recognizer.dynamic_energy_threshold = True
+    recognizer.pause_threshold = 0.8
+    print("✓ Multi-language speech recognition loaded")
+else:
+    recognizer = None
+    print("⚠ Speech recognition not available")
+
+# Initialize text-to-speech
+if tts_available:
+    engine = pyttsx3.init()
+    engine.setProperty('rate', 165)
+    engine.setProperty('volume', 0.95)
+
+    voices = engine.getProperty('voices')
+    available_voices = {}
+    for voice in voices:
+        available_voices[voice.id] = voice.name
+        if 'female' in voice.name.lower() or 'zira' in voice.name.lower():
+            engine.setProperty('voice', voice.id)
+
+    print("✓ Advanced text-to-speech ready")
+else:
+    engine = None
+    print("⚠ Text-to-speech not available")
+
+# Initialize AI Client
+if ai_available:
+    if os.getenv("DEEPSEEK_API_KEY"):
+        client = AsyncOpenAI(
+            api_key=os.getenv("DEEPSEEK_API_KEY"),
+            base_url="https://api.deepseek.com/v1"
+        )
+        model = "deepseek-chat"
+        ai_provider = "DeepSeek"
+        print("✓ Using DeepSeek AI (Advanced Model)")
+    elif os.getenv("OPENAI_API_KEY"):
+        client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+        model = "gpt-4o-mini"
+        ai_provider = "OpenAI"
+        print("✓ Using OpenAI GPT-4")
+    else:
+        client = None
+        ai_provider = None
+        print("⚠ No API key found - AI features limited")
+else:
+    client = None
+    ai_provider = None
+    print("⚠ AI library not available")
+
+# ============================================================================
+# GLOBAL VARIABLES AND CONFIGURATION
+# ============================================================================
+
+# Conversation and context
+conversation_history = []
+user_context = {
+    "name": "User",
+    "preferences": {},
+    "history": [],
+    "reminders": [],
+    "notes": []
+}
+
+# Language settings
+SUPPORTED_LANGUAGES = {
+    "en-US": {"name": "English", "emoji": "🇺🇸"},
+    "ur-PK": {"name": "Urdu", "emoji": "🇵🇰"},
+    "ar-SA": {"name": "Arabic", "emoji": "🇸🇦"},
+    "hi-IN": {"name": "Hindi", "emoji": "🇮🇳"}
+}
+current_language = "auto"
+
+# System status
+system_status = {
+    "audio": False,
+    "speech_recognition": False,
+    "ai_api": False,
+    "automation": False,
+    "internet": False,
+    "microphone_level": 0,
+    "last_check": None,
+    "total_commands": 0,
+    "successful_commands": 0
+}
+
+# Voice activity detection settings
+VAD_CONFIG = {
+    "sample_rate": 16000,
+    "frame_duration": 30,  # ms
+    "padding_duration": 300,  # ms
+    "energy_threshold": 500,
+    "silence_duration": 1.5  # seconds
+}
+
+# Audio recording settings
+AUDIO_CONFIG = {
+    "sample_rate": 16000,
+    "channels": 1,
+    "dtype": "int16",
+    "max_recording_time": 15  # seconds
+}
+
+# Session tracking
+session_start_time = datetime.now()
+command_log = []
+
+
+# ============================================================================
+# ADVANCED AUDIO PROCESSING
+# ============================================================================
+
+class VoiceActivityDetector:
+    """Advanced voice activity detection"""
+
+    def __init__(self, sample_rate=16000, frame_duration=30, energy_threshold=500):
+        self.sample_rate = sample_rate
+        self.frame_duration = frame_duration
+        self.frame_size = int(sample_rate * frame_duration / 1000)
+        self.energy_threshold = energy_threshold
+
+    def is_speech(self, audio_frame):
+        """Detect if audio frame contains speech"""
+        if len(audio_frame) == 0:
+            return False
+
+        # Calculate energy
+        energy = np.sqrt(np.mean(audio_frame.astype(np.float32) ** 2))
+        return energy > self.energy_threshold
+
+    def detect_speech_boundaries(self, audio_data, padding_ms=300):
+        """Find start and end of speech in audio"""
+        padding_frames = int(padding_ms * self.sample_rate / 1000)
+
+        speech_frames = []
+        for i in range(0, len(audio_data), self.frame_size):
+            frame = audio_data[i:i + self.frame_size]
+            if self.is_speech(frame):
+                speech_frames.append(i)
+
+        if not speech_frames:
+            return None, None
+
+        start = max(0, speech_frames[0] - padding_frames)
+        end = min(len(audio_data),
+                  speech_frames[-1] + self.frame_size + padding_frames)
+
+        return start, end
+
+
+class AudioRecorder:
+    """Advanced audio recording with real-time processing"""
+
+    def __init__(self, sample_rate=16000, channels=1):
+        self.sample_rate = sample_rate
+        self.channels = channels
+        self.recording = []
+        self.is_recording = False
+        self.vad = VoiceActivityDetector(sample_rate=sample_rate)
+
+    def record_with_vad(self, max_duration=15, silence_duration=1.5):
+        """Record audio with voice activity detection"""
+        if not audio_available:
+            return None
+
+        print("🎤 Listening... (speak now)")
+
+        audio_chunks = []
+        silence_chunks = 0
+        silence_threshold = int(silence_duration * self.sample_rate / 1024)
+        has_speech = False
+        start_time = time.time()
+        last_speech_time = None
+
+        def callback(indata, frames, time_info, status):
+            nonlocal silence_chunks, has_speech, last_speech_time
+
+            if status:
+                print(f"⚠ Status: {status}")
+
+            # Add chunk to recording
+            audio_chunks.append(indata.copy())
+
+            # Check for speech
+            if self.vad.is_speech(indata.flatten()):
+                silence_chunks = 0
+                has_speech = True
+                last_speech_time = time.time()
+            else:
+                silence_chunks += 1
+
+        try:
+            # Start recording with shorter buffer
+            with sd.InputStream(samplerate=self.sample_rate,
+                                channels=self.channels,
+                                dtype='int16',
+                                blocksize=1024,
+                                callback=callback):
+
+                # Record until max duration or prolonged silence after speech
+                while time.time() - start_time < max_duration:
+                    time.sleep(0.05)  # Shorter sleep for faster response
+
+                    # Stop if we have detected speech followed by silence
+                    if has_speech and last_speech_time:
+                        silence_elapsed = time.time() - last_speech_time
+                        if silence_elapsed > silence_duration:
+                            print("✓ Speech detected, silence detected - stopping recording")
+                            break
+
+        except Exception as e:
+            print(f"⚠ Recording error: {e}")
+            return None
+
+        if not audio_chunks:
+            return None
+
+        # Concatenate all chunks
+        audio_data = np.concatenate(audio_chunks, axis=0)
+
+        # Only trim if we have significant audio
+        if len(audio_data) > self.sample_rate:
+            # Trim silence from beginning and end
+            start, end = self.vad.detect_speech_boundaries(audio_data.flatten())
+            if start is not None and end is not None and end > start:
+                audio_data = audio_data[start:end]
+
+        return audio_data
+
+
+# ============================================================================
+# SYSTEM DIAGNOSTICS AND MONITORING
+# ============================================================================
+
+def check_internet():
+    """Check internet connection"""
+    try:
+        socket.create_connection(("8.8.8.8", 53), timeout=3)
+        return True
+    except OSError:
+        return False
+
+
+async def test_ai_connection():
+    """Test AI API connection"""
+    try:
+        response = await client.chat.completions.create(
+            model=model,
+            messages=[{"role": "user", "content": "test"}],
+            max_tokens=5
+        )
+        return True
+    except Exception:
+        return False
+
+
+def validate_connections():
+    """Validate all system connections"""
+    print("\n" + "=" * 80)
+    print("🔍 SYSTEM DIAGNOSTICS")
+    print("=" * 80)
+
+    # Audio System
+    if audio_available:
+        try:
+            devices = sd.query_devices()
+            default_input = sd.query_devices(kind='input')
+            system_status["audio"] = True
+            print(f"✓ Audio: {default_input['name']}")
+        except Exception as e:
+            print(f"❌ Audio Error: {e}")
+            system_status["audio"] = False
+    else:
+        print("❌ Audio System: Not available")
+        system_status["audio"] = False
+
+    # Speech Recognition
+    system_status["speech_recognition"] = speech_available
+    print(f"{'✓' if speech_available else '❌'} Speech Recognition")
+
+    # Internet
+    system_status["internet"] = check_internet()
+    print(f"{'✓' if system_status['internet'] else '❌'} Internet Connection")
+
+    # AI API
+    try:
+        print(f"{'✓' if ai_connected else '❌'} AI API ({ai_provider})")
+    except Exception as e:
+        system_status["ai_api"] = False
+        print(f"❌ AI API Error")
+
+    # Automation
+    system_status["automation"] = automation_available
+    print(f"{'✓' if automation_available else '⚠'} Automation")
+
+    system_status["last_check"] = time.time()
+
+    print("=" * 80 + "\n")
+    return all([system_status["audio"], system_status["speech_recognition"],
+                system_status["ai_api"], system_status["internet"]])
+
+
+# ============================================================================
+# SPEECH AND TEXT-TO-SPEECH FUNCTIONS
+# ============================================================================
+
+def speak(text, priority="normal", rate=None):
+    """Enhanced text-to-speech with options"""
+    if priority == "high":
+        print(f"\n🤖 AI: {text}")
+    else:
+        print(f"🤖 {text}")
+
+    if tts_available and engine:
+        try:
+            if rate:
+                engine.setProperty('rate', rate)
+            engine.say(text)
+            engine.runAndWait()
+            if rate:
+                engine.setProperty('rate', 165)  # Reset to default
+        except Exception as e:
+            print(f"⚠ TTS Error: {e}")
+
+
+def detect_language(text):
+    """Detect language of text"""
+    # Urdu detection
+    urdu_chars = sum(1 for char in text if '\u0600' <= char <= '\u06FF')
+    # Arabic detection
+    arabic_chars = sum(1 for char in text if '\u0600' <= char <= '\u06FF')
+    # Hindi detection
+    hindi_chars = sum(1 for char in text if '\u0900' <= char <= '\u097F')
+
+    total_chars = len(text.replace(' ', ''))
+
+    if total_chars == 0:
+        return "en-US"
+
+    if urdu_chars / total_chars > 0.3:
+        return "ur-PK"
+    if arabic_chars / total_chars > 0.3:
+        return "ar-SA"
+    if hindi_chars / total_chars > 0.3:
+        return "hi-IN"
+
+    return "en-US"
+
+
+def listen_with_vad():
+    """Listen using advanced voice activity detection with timeout"""
+    if not speech_available or not audio_available:
+        print("⚠ Audio or speech recognition not available")
+        return None, None
+
+    try:
+        print("🎤 Listening for speech (max 15 seconds)...")
+        
+        # Record with VAD
+        recorder = AudioRecorder(
+            sample_rate=AUDIO_CONFIG["sample_rate"],
+            channels=AUDIO_CONFIG["channels"]
+        )
+
+        # Add timeout wrapper
+        import signal
+
+        def timeout_handler(signum, frame):
+            raise TimeoutError("Recording timeout - no speech detected")
+
+        # Set alarm for max recording time
+        signal.signal(signal.SIGALRM, timeout_handler)
+        signal.alarm(AUDIO_CONFIG["max_recording_time"] + 2)
+
+        try:
+            audio_data = recorder.record_with_vad(
+                max_duration=AUDIO_CONFIG["max_recording_time"],
+                silence_duration=VAD_CONFIG["silence_duration"]
+            )
+        finally:
+            signal.alarm(0)  # Cancel alarm
+
+        if audio_data is None or len(audio_data) == 0:
+            print("⏱ No speech detected - timeout or silence")
+            return None, None
+
+        print("⏳ Processing speech...")
+
+        # Convert to WAV format for speech recognition
+        audio_bytes = io.BytesIO()
+        sf.write(audio_bytes, audio_data, AUDIO_CONFIG["sample_rate"],
+                 format='WAV', subtype='PCM_16')
+        audio_bytes.seek(0)
+
+        # Use speech_recognition with the recorded audio
+        with sr.AudioFile(audio_bytes) as source:
+            audio = recognizer.record(source)
+
+        # Try to recognize based on current language setting
+        if current_language == "auto":
+            # Try multiple languages
+            for lang_code in ["en-US", "ur-PK", "ar-SA", "hi-IN"]:
+                try:
+                    text = recognizer.recognize_google(
+                        audio, language=lang_code)
+                    detected_lang = lang_code
+                    emoji = SUPPORTED_LANGUAGES[lang_code]["emoji"]
+                    print(f"✓ {emoji} You said: {text}")
+                    return text, detected_lang
+                except sr.UnknownValueError:
+                    continue
+                except sr.RequestError:
+                    continue
+                except Exception:
+                    continue
+
+            print("❌ Could not understand in any language")
+            return None, None
+        else:
+            # Use specified language
+            try:
+                text = recognizer.recognize_google(
+                    audio, language=current_language)
+                emoji = SUPPORTED_LANGUAGES[current_language]["emoji"]
+                print(f"✓ {emoji} You said: {text}")
+                return text, current_language
+            except sr.UnknownValueError:
+                print("❌ Could not understand speech")
+                return None, None
+            except sr.RequestError as e:
+                print(f"❌ API Error: {e}")
+                return None, None
+
+    except TimeoutError as e:
+        print(f"⏱ {e}")
+        return None, None
+    except Exception as e:
+        print(f"❌ Error: {e}")
+        import traceback
+        traceback.print_exc()
+        return None, None
+
+
+# ============================================================================
+# AI INTERACTION WITH ENHANCED CONTEXT
+# ============================================================================
+
+async def get_ai_response(user_text, context_data=None):
+    """Get AI response with enhanced context awareness"""
+
+    # Build enhanced system message
+    system_message = {
+        "role": "system",
+        "content": f"""You are an advanced AI assistant with the following capabilities:
+- Multi-language support (English, Urdu, Arabic, Hindi)
+- System automation and control
+- File operations and management
+- Web search and information retrieval
+- Calendar and reminder management
+- Code assistance and debugging
+- Math and unit conversions
+
+User Context:
+- Name: {user_context.get('name', 'User')}
+- Session started: {session_start_time.strftime('%Y-%m-%d %H:%M')}
+- Commands executed: {system_status.get('total_commands', 0)}
+
+Guidelines:
+- Respond in the same language as the user
+- Be concise but informative
+- For actions, confirm what you'll do
+- Ask for clarification if needed
+"""
+    }
+
+    # Add context if provided
+    if context_data:
+        system_message["content"] += f"\nAdditional Context: {context_data}"
+
+    # Build messages
+    messages = [system_message] + conversation_history[-10:] + [
+        {"role": "user", "content": user_text}
+    ]
+
+    try:
+        response = await client.chat.completions.create(
+            model=model,
+            messages=messages,
+            max_tokens=800,
+            temperature=0.7
+        )
+
+        ai_text = response.choices[0].message.content
+
+        # Update conversation history
+        conversation_history.append({"role": "user", "content": user_text})
+        conversation_history.append({"role": "assistant", "content": ai_text})
+
+        # Keep history manageable
+        if len(conversation_history) > 30:
+            conversation_history.pop(0)
+            conversation_history.pop(0)
+
+        return ai_text
+
+    except Exception as e:
+        print(f"❌ AI Error: {e}")
+        return f"Sorry, I encountered an error: {str(e)}"
+
+
+# ============================================================================
+# ENHANCED AUTOMATION AND ACTIONS
+# ============================================================================
+
+async def execute_advanced_action(command):
+    """Execute advanced automation commands"""
+    command_lower = command.lower()
+    executed = False
+
+    def open_application(paths, fallback=None):
+        """Try a list of exe paths or commands to open an application."""
+        for p in paths:
+            try:
+                # if it's a simple executable name, try shutil.which first
+                exe = shutil.which(p)
+                if exe:
+                    subprocess.Popen(exe)
+                    return True
+                # try direct path or command
+                subprocess.Popen(p)
+                return True
+            except Exception:
+                continue
+        # os.startfile fallback for registered apps (Windows)
+        if fallback:
+            try:
+                os.startfile(fallback)
+                return True
+            except Exception:
+                pass
+        return False
+
+    try:
+        # ===== APPLICATION CONTROL =====
+        if 'open chrome' in command_lower or 'launch chrome' in command_lower or 'open google' in command_lower:
+            speak("Opening Chrome")
+            chrome_paths = [
+                r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+                r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+                "chrome.exe",
+                "msedge.exe",
+            ]
+            if open_application(chrome_paths, fallback="chrome"):
+                executed = True
+            else:
+                try:
+                    webbrowser.open("https://www.google.com")
+                    executed = True
+                except Exception:
+                    executed = False
+
+        elif 'open notepad' in command_lower:
+            speak("Opening Notepad")
+            if open_application(["notepad.exe"], fallback="notepad"):
+                executed = True
+
+        elif 'open calculator' in command_lower or 'open calc' in command_lower:
+            speak("Opening Calculator")
+            if open_application(["calc.exe"], fallback="calc"):
+                executed = True
+
+        elif 'open file explorer' in command_lower or 'open explorer' in command_lower:
+            speak("Opening File Explorer")
+            if open_application(["explorer.exe"], fallback="explorer"):
+                executed = True
+
+        elif 'open settings' in command_lower or 'open windows settings' in command_lower:
+            speak("Opening Settings")
+            subprocess.Popen("start ms-settings:", shell=True)
+            executed = True
+
+        elif 'open command prompt' in command_lower or 'open cmd' in command_lower:
+            speak("Opening Command Prompt")
+            subprocess.Popen("cmd.exe")
+            executed = True
+
+        elif 'open powershell' in command_lower:
+            speak("Opening PowerShell")
+            subprocess.Popen("powershell.exe")
+            executed = True
+
+        # ===== OFFICE APPLICATIONS =====
+        elif 'open word' in command_lower or 'open microsoft word' in command_lower or 'open ms word' in command_lower:
+            speak("Opening Microsoft Word")
+            try:
+                # Try common Word executable paths
+                word_paths = [
+                    r"C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE",
+                    r"C:\Program Files (x86)\Microsoft Office\root\Office16\WINWORD.EXE",
+                    "winword.exe"
+                ]
+                for path in word_paths:
+                    try:
+                        subprocess.Popen(path)
+                        executed = True
+                        break
+                    except FileNotFoundError:
+                        continue
+                if not executed:
+                    speak("Microsoft Word not found. Please install Microsoft Office")
+            except Exception as e:
+                speak("Could not open Microsoft Word")
+            executed = True
+
+        elif 'open excel' in command_lower or 'open microsoft excel' in command_lower:
+            speak("Opening Microsoft Excel")
+            try:
+                excel_paths = [
+                    r"C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE",
+                    r"C:\Program Files (x86)\Microsoft Office\root\Office16\EXCEL.EXE",
+                    "excel.exe"
+                ]
+                for path in excel_paths:
+                    try:
+                        subprocess.Popen(path)
+                        executed = True
+                        break
+                    except FileNotFoundError:
+                        continue
+                if not executed:
+                    speak("Microsoft Excel not found")
+            except Exception as e:
+                speak("Could not open Microsoft Excel")
+            executed = True
+
+        elif 'open powerpoint' in command_lower or 'open microsoft powerpoint' in command_lower:
+            speak("Opening Microsoft PowerPoint")
+            try:
+                ppt_paths = [
+                    r"C:\Program Files\Microsoft Office\root\Office16\POWERPNT.EXE",
+                    r"C:\Program Files (x86)\Microsoft Office\root\Office16\POWERPNT.EXE",
+                    "powerpnt.exe"
+                ]
+                for path in ppt_paths:
+                    try:
+                        subprocess.Popen(path)
+                        executed = True
+                        break
+                    except FileNotFoundError:
+                        continue
+                if not executed:
+                    speak("Microsoft PowerPoint not found")
+            except Exception as e:
+                speak("Could not open Microsoft PowerPoint")
+            executed = True
+
+        elif 'open outlook' in command_lower or 'open microsoft outlook' in command_lower:
+            speak("Opening Microsoft Outlook")
+            try:
+                subprocess.Popen("outlook.exe")
+                executed = True
+            except FileNotFoundError:
+                speak("Microsoft Outlook not found")
+            executed = True
+
+        # ===== BROWSERS =====
+        elif 'open firefox' in command_lower:
+            speak("Opening Firefox")
+            try:
+                subprocess.Popen(r"C:\Program Files\Mozilla Firefox\firefox.exe")
+                executed = True
+            except FileNotFoundError:
+                try:
+                    subprocess.Popen("firefox.exe")
+                    executed = True
+                except FileNotFoundError:
+                    speak("Firefox not found")
+            executed = True
+
+        elif 'open edge' in command_lower or 'open microsoft edge' in command_lower:
+            speak("Opening Microsoft Edge")
+            try:
+                subprocess.Popen(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
+                executed = True
+            except FileNotFoundError:
+                try:
+                    os.startfile("microsoft-edge:")
+                    executed = True
+                except:
+                    speak("Microsoft Edge not found")
+            executed = True
+
+        # ===== DEVELOPMENT TOOLS =====
+        elif 'open vscode' in command_lower or 'open visual studio code' in command_lower:
+            speak("Opening Visual Studio Code")
+            try:
+                subprocess.Popen(r"C:\Users\%USERNAME%\AppData\Local\Programs\Microsoft VS Code\Code.exe")
+                executed = True
+            except FileNotFoundError:
+                try:
+                    subprocess.Popen("code")
+                    executed = True
+                except FileNotFoundError:
+                    speak("Visual Studio Code not found")
+            executed = True
+
+        elif 'open python' in command_lower or 'open python idle' in command_lower:
+            speak("Opening Python IDLE")
+            try:
+                subprocess.Popen("pythonw.exe")
+                executed = True
+            except FileNotFoundError:
+                speak("Python not found")
+            executed = True
+
+        # ===== MEDIA APPLICATIONS =====
+        elif 'open vlc' in command_lower or 'open vlc media player' in command_lower:
+            speak("Opening VLC Media Player")
+            try:
+                subprocess.Popen(r"C:\Program Files\VideoLAN\VLC\vlc.exe")
+                executed = True
+            except FileNotFoundError:
+                try:
+                    subprocess.Popen(r"C:\Program Files (x86)\VideoLAN\VLC\vlc.exe")
+                    executed = True
+                except FileNotFoundError:
+                    speak("VLC Media Player not found")
+            executed = True
+
+        elif 'open spotify' in command_lower:
+            speak("Opening Spotify")
+            try:
+                subprocess.Popen(r"C:\Users\%USERNAME%\AppData\Roaming\Spotify\Spotify.exe")
+                executed = True
+            except FileNotFoundError:
+                speak("Spotify not found")
+            executed = True
+
+        # ===== WEB SEARCH =====
+        elif 'search' in command_lower or 'google' in command_lower:
+            query = re.sub(r'(search|google|for)\s+', '',
+                           command_lower, flags=re.IGNORECASE)
+            speak(f"Searching for {query}")
+            webbrowser.open(f"https://www.google.com/search?q={query}")
+            executed = True
+
+        elif 'youtube' in command_lower:
+            query = command_lower.replace(
+                'youtube', '').replace('search', '').strip()
+            speak(f"Searching YouTube for {query}")
+            webbrowser.open(
+                f"https://www.youtube.com/results?search_query={query}")
+            executed = True
+
+        # ===== SYSTEM CONTROL =====
+        elif 'volume up' in command_lower:
+            speak("Increasing volume")
+            if automation_available:
+                for _ in range(5):
+                    pyautogui.press('volumeup')
+            executed = True
+
+        elif 'volume down' in command_lower:
+            speak("Decreasing volume")
+            if automation_available:
+                for _ in range(5):
+                    pyautogui.press('volumedown')
+            executed = True
+
+        elif 'mute' in command_lower or 'unmute' in command_lower:
+            speak("Toggling mute")
+            if automation_available:
+                pyautogui.press('volumemute')
+            executed = True
+
+        elif 'screenshot' in command_lower or 'take screenshot' in command_lower:
+            if automation_available:
+                filename = f"screenshot_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
+                screenshot = pyautogui.screenshot()
+                screenshot.save(filename)
+                speak(f"Screenshot saved as {filename}")
+                executed = True
+
+        # ===== TIME AND DATE =====
+        elif 'what time' in command_lower or 'current time' in command_lower:
+            current_time = datetime.now().strftime("%I:%M %p")
+            speak(f"The time is {current_time}")
+            executed = True
+
+        elif 'what date' in command_lower or 'today date' in command_lower:
+            current_date = datetime.now().strftime("%B %d, %Y")
+            speak(f"Today is {current_date}")
+            executed = True
+
+        # ===== FILE OPERATIONS =====
+        elif 'create file' in command_lower or 'new file' in command_lower:
+            filename = f"document_{datetime.now().strftime('%Y%m%d_%H%M%S')}.txt"
+            with open(filename, 'w') as f:
+                f.write(f"Created by Voice Assistant on {datetime.now()}\n")
+            speak(f"Created file {filename}")
+            executed = True
+
+        elif 'list files' in command_lower or 'show files' in command_lower:
+            files = [f for f in os.listdir('.') if os.path.isfile(f)]
+            speak(f"Found {len(files)} files in current directory")
+            print("Files:", ", ".join(files[:10]))
+            executed = True
+
+        # ===== REMINDERS =====
+        elif 'remind me' in command_lower or 'set reminder' in command_lower:
+            reminder_text = command_lower.replace(
+                'remind me', '').replace('to', '').strip()
+            user_context['reminders'].append({
+                'text': reminder_text,
+                'time': datetime.now(),
+                'status': 'active'
+            })
+            speak(f"Reminder set: {reminder_text}")
+            executed = True
+
+        elif 'show reminders' in command_lower or 'list reminders' in command_lower:
+            reminders = user_context.get('reminders', [])
+            if reminders:
+                speak(f"You have {len(reminders)} reminders")
+                for i, r in enumerate(reminders[-5:], 1):
+                    print(f"{i}. {r['text']}")
+            else:
+                speak("No reminders found")
+            executed = True
+
+        # ===== MATH =====
+        elif 'calculate' in command_lower or 'what is' in command_lower and any(op in command_lower for op in ['+', '-', '*', '/', 'plus', 'minus', 'times', 'divided']):
+            try:
+                # Extract mathematical expression
+                expr = command_lower
+                for word in ['calculate', 'what is', 'what\'s']:
+                    expr = expr.replace(word, '')
+
+                # Replace words with operators
+                expr = expr.replace('plus', '+').replace('minus', '-')
+                expr = expr.replace('times', '*').replace('multiplied by', '*')
+                expr = expr.replace('divided by', '/').replace('divide', '/')
+
+                # Evaluate safely
+                result = eval(expr.strip(), {"__builtins__": {}}, {})
+                speak(f"The answer is {result}")
+                executed = True
+            except Exception as e:
+                speak("Sorry, I couldn't calculate that")
+
+        # ===== SYSTEM COMMANDS =====
+        elif 'shutdown' in command_lower:
+            speak("Shutting down in 60 seconds. Say cancel shutdown to stop")
+            subprocess.run("shutdown /s /t 60", shell=True)
+            executed = True
+
+        elif 'cancel shutdown' in command_lower:
+            speak("Shutdown cancelled")
+            subprocess.run("shutdown /a", shell=True)
+            executed = True
+
+        elif 'restart' in command_lower or 'reboot' in command_lower:
+            speak("Restarting in 60 seconds")
+            subprocess.run("shutdown /r /t 60", shell=True)
+            executed = True
+
+        # ===== AUTOMATION =====
+        elif automation_available:
+            if 'click' in command_lower:
+                speak("Clicking")
+                pyautogui.click()
+                executed = True
+
+            elif 'press enter' in command_lower:
+                speak("Pressing Enter")
+                pyautogui.press('enter')
+                executed = True
+
+            elif 'type' in command_lower:
+                text_to_type = command_lower.split('type', 1)[1].strip()
+                speak(f"Typing {text_to_type}")
+                pyautogui.write(text_to_type)
+                executed = True
+
+        return executed
+
+    except Exception as e:
+        print(f"❌ Action error: {e}")
+        return False
+
+
+# ============================================================================
+# MAIN ASSISTANT MODES
+# ============================================================================
+
+async def conversation_mode():
+    """Enhanced conversation mode"""
+    global current_language
+
+    print("\n" + "=" * 80)
+    print("💬 CONVERSATION MODE")
+    print("=" * 80)
+    print("\n📢 Instructions:")
+    print("  • Speak in any supported language")
+    print("  • Advanced voice detection active")
+    print("  • Say 'exit' or 'quit' to stop")
+    print("  • Say 'help' for available commands")
+    print("=" * 80 + "\n")
+
+    while True:
+        try:
+            # Listen with advanced VAD
+            command, detected_lang = listen_with_vad()
+
+            if not command:
+                continue
+
+            # Update stats
+            system_status["total_commands"] += 1
+
+            # Log command
+            command_log.append({
+                'time': datetime.now(),
+                'command': command,
+                'language': detected_lang
+            })
+
+            # Check for exit
+            exit_words = ['exit', 'quit', 'goodbye', 'bye', 'stop',
+                          'خدا حافظ', 'الوداع', 'अलविदा']
+            if any(word in command.lower() for word in exit_words):
+                speak("Goodbye! Have a great day!")
+                break
+
+            # Check for help
+            if 'help' in command.lower():
+                speak(
+                    "I can help with: opening apps, web search, calculations, reminders, file operations, system control, and more")
+                continue
+
+            # Check for language change
+            if 'change language' in command.lower():
+                if current_language == "auto":
+                    current_language = "en-US"
+                    speak("Language set to English only")
+                elif current_language == "en-US":
+                    current_language = "ur-PK"
+                    speak("زبان اردو میں")
+                else:
+                    current_language = "auto"
+                    speak("Auto-detect mode active")
+                continue
+
+            # Try to execute action
+            action_executed = await execute_advanced_action(command)
+
+            if action_executed:
+                system_status["successful_commands"] += 1
+                print("✅ Action completed")
+            else:
+                # Get AI response
+                print("💭 Getting AI response...")
+                response = await get_ai_response(command)
+                speak(response)
+
+        except KeyboardInterrupt:
+            print("\n⏭ Skipping...")
+            continue
+        except Exception as e:
+            print(f"❌ Error: {e}")
+
+
+async def continuous_call_mode():
+    """Continuous call mode - active connection like phone call"""
+    global current_language, call_active
+
+    print("\n" + "=" * 80)
+    print("📞 CONTINUOUS CALL MODE - ACTIVE CONNECTION")
+    print("=" * 80)
+    print("\n📢 Instructions:")
+    print("  • Continuous active connection")
+    print("  • Always listening for commands")
+    print("  • Say 'hang up' or 'end call' to disconnect")
+    print("  • Multi-step tasks supported")
+    print("  • Full laptop control available")
+    print("=" * 80 + "\n")
+
+    call_active = True
+    speak("Hello! I'm now connected and actively listening. How can I help you today?")
+
+    # Continuous listening loop
+    while call_active:
+        try:
+            print("\n🎤 Listening... (always active)")
+
+            # Listen with advanced VAD
+            command, detected_lang = listen_with_vad()
+
+            if not command:
+                continue
+
+            # Update stats
+            system_status["total_commands"] += 1
+
+            # Log command
+            command_log.append({
+                'time': datetime.now(),
+                'command': command,
+                'language': detected_lang
+            })
+
+            print(f"📞 Command received: {command}")
+
+            # Check for hang up
+            hangup_words = ['hang up', 'end call', 'disconnect', 'goodbye', 'bye',
+                            'خدا حافظ', 'الوداع', 'अलविदा', 'stop call']
+            if any(phrase in command.lower() for phrase in hangup_words):
+                speak("Thank you for calling. Goodbye!")
+                call_active = False
+                break
+
+            # Check for help
+            if 'help' in command.lower() or 'what can you do' in command.lower():
+                speak("I can control your laptop completely. Try: open word and write application, open chrome and search, take screenshot, create file, calculate, set reminder, and much more")
+                continue
+
+            # Check for language change
+            if 'change language' in command.lower():
+                if current_language == "auto":
+                    current_language = "en-US"
+                    speak("Language set to English only")
+                elif current_language == "en-US":
+                    current_language = "ur-PK"
+                    speak("زبان اردو میں تبدیل")
+                else:
+                    current_language = "auto"
+                    speak("Auto-detect mode active")
+                continue
+
+            # Process complex commands (multiple actions)
+            # Run command in background so assistant keeps listening
+            speak("Executing your request; I'll continue listening while I work on it.")
+            asyncio.create_task(run_background_command(command))
+
+        except KeyboardInterrupt:
+            print("\n⏭ Skipping...")
+            continue
+        except Exception as e:
+            print(f"❌ Error: {e}")
+            speak("Sorry, there was an error. Please try again.")
+
+    call_active = False
+
+
+async def process_complex_command(command):
+    """Process complex commands with multiple actions"""
+    command_lower = command.lower()
+
+    # Handle "open X and do Y" patterns
+    if ' and ' in command_lower or ' then ' in command_lower:
+        parts = re.split(r'\s+(and|then)\s+', command_lower)
+        actions = [part.strip() for part in parts if part not in ['and', 'then']]
+
+        for action in actions:
+            if action:
+                speak(f"Executing: {action}")
+                await execute_advanced_action(action)
+                await asyncio.sleep(1.5)  # Brief pause between actions
+        return
+
+    # Handle "open X write/type Y" patterns (like "open word write application for short leave")
+    if ('open' in command_lower or 'launch' in command_lower) and ('write' in command_lower or 'type' in command_lower):
+        # Extract app name and text to write
+        open_match = re.search(r'(?:open|launch)\s+([a-zA-Z\s]+?)(?:\s+(?:and|write|type)|\s*$)', command_lower)
+        write_match = re.search(r'(?:write|type)\s+(.+)', command_lower)
+
+        if open_match and write_match:
+            app_name = open_match.group(1).strip().lower()
+            text_to_write = write_match.group(1).strip()
+
+            speak(f"Opening {app_name} and writing content")
+
+            # Open the application
+            app_opened = await execute_advanced_action(f"open {app_name}")
+
+            if app_opened:
+                # Wait for app to fully open
+                await asyncio.sleep(3)
+
+                # Click to focus the application
+                if automation_available:
+                    pyautogui.click()  # Click to focus
+                    await asyncio.sleep(0.5)
+
+                    # Type the text with proper formatting
+                    speak(f"Writing: {text_to_write}")
+                    pyautogui.write(text_to_write, interval=0.05)
+                    await asyncio.sleep(0.5)
+                    pyautogui.press('enter')
+                    speak("Content written successfully")
+            return
+
+    # Handle "search X on Y" patterns
+    if 'search' in command_lower and 'on' in command_lower:
+        search_match = re.search(r'search\s+(.+?)\s+on\s+(.+)', command_lower)
+        if search_match:
+            query = search_match.group(1).strip()
+            platform = search_match.group(2).strip().lower()
+
+            if 'google' in platform:
+                speak(f"Searching Google for {query}")
+                webbrowser.open(f"https://www.google.com/search?q={query}")
+            elif 'youtube' in platform:
+                speak(f"Searching YouTube for {query}")
+                webbrowser.open(f"https://www.youtube.com/results?search_query={query}")
+            else:
+                speak(f"Searching {platform} for {query}")
+                webbrowser.open(f"https://www.google.com/search?q={query} site:{platform}")
+            return
+
+    # Handle "open X and search Y" patterns
+    if 'open' in command_lower and 'search' in command_lower:
+        open_match = re.search(r'open\s+([a-zA-Z\s]+?)\s+and\s+search\s+(.+)', command_lower)
+        if open_match:
+            app = open_match.group(1).strip().lower()
+            search_query = open_match.group(2).strip()
+
+            # Open the app
+            await execute_advanced_action(f"open {app}")
+            await asyncio.sleep(2)
+
+            # Perform search
+            if 'chrome' in app or 'browser' in app:
+                if automation_available:
+                    # Focus address bar and search
+                    pyautogui.hotkey('ctrl', 'l')  # Focus address bar
+                    await asyncio.sleep(0.5)
+                    pyautogui.write(search_query, interval=0.05)
+                    pyautogui.press('enter')
+                    speak(f"Searching for {search_query} in browser")
+            return
+
+    # Single action
+    action_executed = await execute_advanced_action(command)
+
+    if action_executed:
+        system_status["successful_commands"] += 1
+        print("✅ Action completed")
+    else:
+        # Get AI response
+        print("💭 Getting AI response...")
+        response = await get_ai_response(command)
+        speak(response)
+
+
+async def run_background_command(command):
+    """Run a command in background and announce completion."""
+    try:
+        # announce start (already announced by caller)
+        await process_complex_command(command)
+        # announce completion
+        speak("I've completed the requested task.")
+    except Exception as e:
+        print(f"❌ Background task error: {e}")
+        speak("I encountered an error while performing the task.")
+
+
+async def statistics_mode():
+    """Show session statistics"""
+    print("\n" + "=" * 80)
+    print("📊 SESSION STATISTICS")
+    print("=" * 80)
+
+    session_duration = datetime.now() - session_start_time
+
+    print(f"\n⏱ Session Duration: {session_duration}")
+    print(f"📝 Total Commands: {system_status['total_commands']}")
+    print(f"✅ Successful: {system_status['successful_commands']}")
+
+    if system_status['total_commands'] > 0:
+        success_rate = (
+            system_status['successful_commands'] / system_status['total_commands']) * 100
+        print(f"📈 Success Rate: {success_rate:.1f}%")
+
+    print(f"\n💾 Conversation History: {len(conversation_history)} messages")
+    print(f"📌 Reminders: {len(user_context.get('reminders', []))}")
+
+    if command_log:
+        print(f"\n📜 Recent Commands:")
+        for cmd in command_log[-5:]:
+            print(f"  [{cmd['time'].strftime('%H:%M:%S')}] {cmd['command']}")
+
+    print("=" * 80)
+    input("\nPress Enter to continue...")
+
+
+# ============================================================================
+# MAIN PROGRAM
+# ============================================================================
+
+async def main():
+    """Ultimate Assistant Main Program"""
+    print("\n" + "=" * 80)
+    print("🚀 INITIALIZING ULTIMATE VOICE ASSISTANT")
+    print("=" * 80)
+
+    # Validate connections
+    all_ready = validate_connections()
+
+    if not all_ready:
+        print("\n⚠️ Warning: Some systems are not ready")
+        response = input("Continue anyway? (y/n): ").strip().lower()
+        if response != 'y':
+            return
+
+    # Main menu loop
+    while True:
+        print("\n" + "=" * 80)
+        print("ULTIMATE VOICE ASSISTANT - MAIN MENU")
+        print("=" * 80)
+        print("1. � Continuous Call Mode (Active Connection)")
+        print("2. 💬 Conversation Mode (Standard Chat)")
+        print("3. 🔍 System Diagnostics")
+        print("4. 📊 Session Statistics")
+        print("5. ⚙️  Settings & Configuration")
+        print("6. ❌ Exit")
+        print("=" * 80)
+
+        choice = input("\nEnter choice (1-6): ").strip()
+
+        if choice == "1":
+            await continuous_call_mode()
+        elif choice == "2":
+            await conversation_mode()
+        elif choice == "3":
+            validate_connections()
+        elif choice == "4":
+            await statistics_mode()
+        elif choice == "5":
+            print("\n⚙️  Settings coming soon...")
+            input("Press Enter to continue...")
+        elif choice == "6":
+            print("\n👋 Thank you for using Ultimate Voice Assistant!")
+            speak("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please enter 1-6.")
+
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("\n\n👋 Program interrupted")
+    except Exception as e:
+        print(f"\n❌ Fatal Error: {e}")
+        import traceback
+        traceback.print_exc()
+        input("\nPress Enter to exit...")

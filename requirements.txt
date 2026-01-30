@@ -1,0 +1,36 @@
+# Voice Call System - Professional AI Agent
+# Required Dependencies
+
+# AI & LLM Integration
+openai>=1.0.0
+requests>=2.31.0
+
+# Speech Recognition & Text-to-Speech
+SpeechRecognition>=3.10.0
+pyttsx3>=2.90
+sounddevice>=0.4.5
+soundfile>=0.12.1
+
+# Audio Processing
+numpy>=1.24.0
+
+# System Automation
+pyautogui>=0.9.53
+
+# Web Scraping & Browsing
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Database
+sqlite3-python>=1.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+comtypes>=1.1.14  # Windows COM interface
+
+# Optional: For enhanced features
+python-dateutil>=2.8.2
+
+# Development & Testing (optional)
+pytest>=7.4.0
+pytest-asyncio>=0.21.0

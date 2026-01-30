@@ -1,0 +1,102 @@
+========================================
+POWERSHELL FIX - Simple Solution
+========================================
+
+PROBLEM:
+PowerShell script execution is disabled on your system.
+You get this error: "running scripts is disabled on this system"
+
+SOLUTION - Use Batch Files Instead!
+========================================
+
+I've created simple .BAT files that bypass PowerShell issues:
+
+1. RUN_CHAT.bat
+   - Runs the text-based AI chat
+   - Has ALL features (chat, image generation, research, code)
+   - Works perfectly without voice
+
+2. RUN_VOICE_AGENT.bat  
+   - Runs the voice agent
+   - Currently won't work (PyAudio issue with Python 3.14)
+   - Will show helpful error message
+
+HOW TO USE:
+========================================
+
+Option 1: Double-click the .BAT file
+   - Just double-click RUN_CHAT.bat from File Explorer
+   - Chat window will open
+
+Option 2: From Command Prompt
+   cd C:\Users\OTS\Downloads\autogen-main\autogen-main\python
+   RUN_CHAT.bat
+
+RECOMMENDED: Use Text Chat For Now
+========================================
+
+The text-based chat (RUN_CHAT.bat) works perfectly and has:
+
+✓ AI conversation with DeepSeek
+✓ Image generation: /image flying dog
+✓ Research mode: /research quantum physics
+✓ Code generation: /code create web scraper
+✓ Streaming responses
+✓ Chat history export
+✓ Statistics tracking
+
+VOICE AGENT STATUS:
+========================================
+
+The voice agent won't work yet because:
+- You have Python 3.14 (very new)
+- PyAudio doesn't support Python 3.14 yet
+- PyAudio is required for microphone input
+
+TO FIX VOICE (Optional):
+========================================
+
+Option A: Wait for PyAudio update
+   - PyAudio will eventually support Python 3.14
+   - Check in a few weeks/months
+
+Option B: Downgrade Python (if you really need voice)
+   1. Uninstall Python 3.14
+   2. Install Python 3.12 from python.org
+   3. Recreate virtual environment
+   4. Reinstall packages
+
+Option C: Use text chat (recommended)
+   - Works perfectly now
+   - Same AI features
+   - No microphone needed
+
+POWERSHELL EXECUTION POLICY (Optional Fix):
+========================================
+
+If you want to enable PowerShell scripts later:
+
+1. Open PowerShell as Administrator
+2. Run this command:
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+3. Type Y and press Enter
+
+But you don't need this - the .BAT files work great!
+
+QUICK START:
+========================================
+
+1. Double-click: RUN_CHAT.bat
+2. Wait for it to load
+3. Start chatting!
+
+Examples:
+  "What is quantum computing?"
+  "/image sunset over mountains"
+  "/code create a password generator"
+  "/research artificial intelligence history"
+
+========================================
+Questions? The AI can help!
+Just run RUN_CHAT.bat and ask anything.
+========================================
